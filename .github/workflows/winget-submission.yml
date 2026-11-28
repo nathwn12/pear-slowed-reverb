@@ -20,7 +20,7 @@ jobs:
       - name: Set winget version env
         env:
           TAG_NAME: ${{ inputs.tag_name || github.event.release.tag_name }}
-        run: echo "WINGET_TAG_NAME=$(echo ${TAG_NAME#v})" >> $GITHUB_ENV
+        run: echo "WINGET_TAG_NAME=${TAG_NAME#v}" >> "$GITHUB_ENV"
       - name: Submit package to Windows Package Manager Community Repository
         uses: vedantmgoyal9/winget-releaser@b7370d4d152efdce803a26cc6ca9eee58cb2ad54
         with:
