@@ -23,6 +23,9 @@ This is a maintained fork of [pear-devs/pear-desktop](https://github.com/pear-de
 
 Download `YouTube-Music-Setup-3.12.3.exe` from the [latest release](https://github.com/nathwn12/pear-slowed-reverb/releases/latest) and run it. The installer targets Windows x64. SmartScreen may warn because the build is not signed by a recognised publisher; that is expected for an independent build.
 
+This fork keeps one rolling release: its tag is `v` plus the version in `package.json`, and a version bump moves that tag and overwrites its assets instead of creating a new release.
+Older tags are upstream history, not broken releases of this fork.
+
 ### Offline or pinned
 
 To pin this version, keep the named installer asset. To build from source, use Node 24 and pnpm 11:
