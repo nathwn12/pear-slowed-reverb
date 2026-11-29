@@ -2,7 +2,7 @@ import { deepmergeCustom } from 'deepmerge-ts';
 
 import { restart } from '@/providers/app-controls';
 
-import { store, type IStore } from './store';
+import { getByPath, store, type IStore } from './store';
 
 import type { defaultConfig } from './defaults';
 
@@ -80,7 +80,7 @@ type PathValue<T, K extends string> =
     : T;
 
 export const get = <Key extends Paths<typeof defaultConfig>>(key: Key) =>
-  store.get(key) as PathValue<typeof defaultConfig, typeof key>;
+  getByPath(key) as PathValue<typeof defaultConfig, typeof key>;
 
 export const edit = () => store.openInEditor();
 
