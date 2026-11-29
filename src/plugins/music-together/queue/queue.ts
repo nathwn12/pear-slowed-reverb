@@ -339,9 +339,9 @@ export class Queue {
 
             if (videoList.length > 0) {
               this._videoList = videoList.map((it) => ({
-                  ...it,
-                  ownerId: it.ownerId ?? this.owner?.id,
-                }));
+                ...it,
+                ownerId: it.ownerId ?? this.owner?.id,
+              }));
               this.broadcast({
                 type: 'ADD_SONGS',
                 payload: {

@@ -19,8 +19,16 @@ export type IStore = InstanceType<
   typeof import('conf').default<Record<string, unknown>>
 >;
 
+// Migrations read legacy keys that are no longer in the defaults shape, so
+// they use conf's string-key overload rather than its typed keyof overload.
+type MigrationStore = {
+  get: (key: string) => unknown;
+  set: (key: string, value: unknown) => void;
+  delete: (key: string) => void;
+};
+
 const migrations = {
-  '>=3.12.0'(store: IStore) {
+  '>=3.12.0'(store: MigrationStore) {
     const blockerConfig = store.get(
       'plugins.adblocker',
     ) as TrackerBlockerConfig;
@@ -32,7 +40,7 @@ const migrations = {
       store.delete('plugins.adblocker');
     }
   },
-  '>=3.10.0'(store: IStore) {
+  '>=3.10.0'(store: MigrationStore) {
     const lyricGeniusConfig = store.get('plugins.lyrics-genius') as
       | {
           enabled?: boolean;
@@ -58,7 +66,7 @@ const migrations = {
       store.delete('plugins.lyrics-genius');
     }
   },
-  '>=3.3.0'(store: IStore) {
+  '>=3.3.0'(store: MigrationStore) {
     const lastfmConfig = store.get('plugins.lastfm') as {
       enabled?: boolean;
       token?: string;
@@ -108,7 +116,7 @@ const migrations = {
       store.delete('plugins.lastfm');
     }
   },
-  '>=3.0.0'(store: IStore) {
+  '>=3.0.0'(store: MigrationStore) {
     const discordConfig = store.get('plugins.discord') as Record<
       string,
       unknown
@@ -130,7 +138,7 @@ const migrations = {
       }
     }
   },
-  '>=2.1.3'(store: IStore) {
+  '>=2.1.3'(store: MigrationStore) {
     const listenAlong = store.get('plugins.discord.listenAlong');
     if (listenAlong !== undefined) {
       store.set(
@@ -140,7 +148,7 @@ const migrations = {
       store.delete('plugins.discord.listenAlong');
     }
   },
-  '>=2.1.0'(store: IStore) {
+  '>=2.1.0'(store: MigrationStore) {
     const originalPreset = store.get('plugins.downloader.preset') as
       | string
       | undefined;
@@ -165,7 +173,7 @@ const migrations = {
       store.delete('plugins.downloader.ffmpegArgs');
     }
   },
-  '>=1.20.0'(store: IStore) {
+  '>=1.20.0'(store: MigrationStore) {
     store.delete('plugins.visualizer'); // default value is now in the plugin
 
     if (store.get('plugins.notifications.toastStyle') === undefined) {
@@ -180,14 +188,14 @@ const migrations = {
       store.set('options.likeButtons', 'force');
     }
   },
-  '>=1.17.0'(store: IStore) {
+  '>=1.17.0'(store: MigrationStore) {
     store.delete('plugins.picture-in-picture'); // default value is now in the plugin
 
     if (store.get('plugins.video-toggle.mode') === undefined) {
       store.set('plugins.video-toggle.mode', 'custom');
     }
   },
-  '>=1.14.0'(store: IStore) {
+  '>=1.14.0'(store: MigrationStore) {
     if (
       typeof store.get('plugins.precise-volume.globalShortcuts') !== 'object'
     ) {
@@ -199,12 +207,12 @@ const migrations = {
       store.set('plugins.video-toggle.enabled', true);
     }
   },
-  '>=1.13.0'(store: IStore) {
+  '>=1.13.0'(store: MigrationStore) {
     if (store.get('plugins.discord.listenAlong') === undefined) {
       store.set('plugins.discord.listenAlong', true);
     }
   },
-  '>=1.12.0'(store: IStore) {
+  '>=1.12.0'(store: MigrationStore) {
     const options = store.get('plugins.shortcuts') as
       | Record<
           string,
@@ -242,12 +250,12 @@ const migrations = {
       }
     }
   },
-  '>=1.11.0'(store: IStore) {
+  '>=1.11.0'(store: MigrationStore) {
     if (store.get('options.resumeOnStart') === undefined) {
       store.set('options.resumeOnStart', true);
     }
   },
-  '>=1.7.0'(store: IStore) {
+  '>=1.7.0'(store: MigrationStore) {
     const enabledPlugins = store.get('plugins') as string[];
     if (!Array.isArray(enabledPlugins)) {
       console.warn('Plugins are not in array format, cannot migrate');
@@ -287,3 +295,7 @@ export const store = new Store({
   clearInvalidConfig: false,
   migrations,
 });
+
+// conf's typed overloads reject the dynamic dot-path union used by get();
+// its string-key overload is the runtime contract for those reads.
+export const getByPath = (key: string): unknown => store.get(key);
