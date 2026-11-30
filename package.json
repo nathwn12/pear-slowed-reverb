@@ -134,7 +134,7 @@
     "bufferutil": "4.2.0",
     "builtin-modules": "5.5.0",
     "cross-env": "10.1.0",
-    "del-cli": "7.0.0",
+    "del-cli": "8.0.1",
     "discord-api-types": "0.38.60",
     "electron": "45.4.1",
     "electron-builder": "26.18.0",
