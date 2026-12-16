@@ -243,7 +243,7 @@ const initHook = (win: BrowserWindow) => {
   config.watch((newValue, oldValue) => {
     onConfigChange(
       newValue as Record<string, unknown> | undefined,
-      oldValue as Record<string, unknown> | undefined,
+      oldValue,
     ).catch((error) => {
       console.error(LoggerPrefix, error);
     });

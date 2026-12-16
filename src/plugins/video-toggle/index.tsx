@@ -1,3 +1,4 @@
+/* oxlint-disable typescript/no-unnecessary-type-assertion -- casts required by createPlugin config typing on this base: tsc rejects removal (literal widening to string/boolean/null) */
 import { createSignal, Show } from 'solid-js';
 import { render } from 'solid-js/web';
 
@@ -265,10 +266,6 @@ export default createPlugin({
         }
       };
 
-      /**
-       * On load, after a delay, the page overrides the playback-mode to 'OMV_PREFERRED' which causes weird aspect ratio in the image container
-       * this function fix the problem by overriding that override :)
-       */
       const forcePlaybackMode = () => {
         if (player) {
           const playbackModeObserver = new MutationObserver((mutations) => {
@@ -311,7 +308,7 @@ export default createPlugin({
         );
       };
 
-      if (config.mode !== 'native' && config.mode != 'disabled') {
+      if (config.mode !== 'native' && config.mode !== 'disabled') {
         setTimeout(() => {
           const playerSelector =
             document.querySelector<HTMLVideoElement>('#player');

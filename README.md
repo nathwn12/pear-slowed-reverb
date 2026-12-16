@@ -1,310 +1,88 @@
-> **Fork of [pear-devs/pear-desktop](https://github.com/pear-devs/pear-desktop).**
->
-> Why this copy exists: a nathwn12-maintained Windows build with its own update channel and installer identity.
->
-> What it changes: Windows-only support — this fork ships and builds for Windows only; updater/installer/Discord links repointed at `nathwn12/pear-slowed-reverb`; carries player plugins (Slowed Reverb, Section Repeat) ahead of upstream.
->
-> Upstream's README below is adapted where platform support differs; all upstream credit remains with `pear-devs`.
+<h1 align="center">pear-slowed-reverb</h1>
 
-<div align="center" markdown="1">
-   <sup>Special thanks to:</sup>
-   <br>
-   <br>
-   <a href="https://go.warp.dev/pear-desktop">
-      <img alt="Warp sponsorship" width="400" src="https://github.com/user-attachments/assets/8307ea56-e872-494a-8a9c-de0e296a06ed" />
-   </a>
+<p align="center"><strong>Play YouTube Music on Windows with a maintained Pear Desktop fork that ships its own builds and updates.</strong></p>
 
-### [Warp, built for coding with multiple AI agents](https://go.warp.dev/pear-desktop)
-[Available for macOS, Linux, & Windows](https://go.warp.dev/pear-desktop)<br>
+<p align="center">
+  <img src="https://img.shields.io/badge/platform-Windows--64bit-2b3137?logo=Windows&logoColor=white" alt="Platform" />
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green" alt="MIT" /></a>
+</p>
 
-</div>
-<hr>
+<p align="center">
+  <img src="web/screenshot.png" width="720" alt="pear-slowed-reverb playing a track in YouTube Music on Windows" />
+</p>
 
-<div align="center">
+## Why pear-slowed-reverb
 
-# :pear: Pear Desktop
+This is a maintained fork of [pear-devs/pear-desktop](https://github.com/pear-devs/pear-desktop). Its release pipeline and updater point at this repository, so Windows builds and their updates come from here rather than upstream. The fork keeps up with upstream's plugin set and carries dependency fixes on top. Upstream's MIT licence and copyright stay untouched.
 
-[![GitHub release](https://img.shields.io/github/release/pear-devs/pear-desktop.svg?style=for-the-badge)](https://github.com/pear-devs/pear-desktop/releases/)
-[![GitHub license](https://img.shields.io/github/license/pear-devs/pear-desktop.svg?style=for-the-badge)](https://github.com/pear-devs/pear-desktop/blob/master/license)
-[![eslint code style](https://img.shields.io/badge/code_style-eslint-5ed9c7.svg?style=for-the-badge)](https://github.com/pear-devs/pear-desktop/blob/master/eslint.config.mjs)
-[![Build status](https://img.shields.io/github/actions/workflow/status/pear-devs/pear-desktop/build.yml?branch=master&style=for-the-badge)](https://GitHub.com/pear-devs/pear-desktop/releases/)
-[![GitHub All Releases](https://img.shields.io/github/downloads/pear-devs/pear-desktop/total?style=for-the-badge)](https://GitHub.com/pear-devs/pear-desktop/releases/)
-[![Known Vulnerabilities](https://snyk.io/test/github/pear-devs/pear-desktop/badge.svg)](https://snyk.io/test/github/pear-devs/pear-desktop)
+- **Own release channel.** The Windows installer is built and published from this repo, not from upstream.
+- **Current dependencies.** Production advisories that affect the build are gated here even when upstream's backlog leaves them open.
+- **Plugins intact.** The full upstream plugin set ships in the fork.
 
-</div>
+## Install
 
-<!--![Screenshot](web/screenshot.png "Screenshot")-->
+Download `YouTube-Music-Setup-3.12.3.exe` from the [latest release](https://github.com/nathwn12/pear-slowed-reverb/releases/latest) and run it. The installer targets Windows x64. SmartScreen may warn because the build is not signed by a recognised publisher; that is expected for an independent build.
 
-- Native look & feel extension
+This fork keeps one rolling release: its tag is `v` plus the version in `package.json`, and a version bump moves that tag and overwrites its assets instead of creating a new release.
+Older tags are upstream history, not broken releases of this fork.
 
-> [!IMPORTANT]
-> ⚠️ Disclaimer
->
-> **No Affiliation**
->
-> This project, and its contributors, are not affiliated with, authorized by, endorsed by, or in any way officially connected with Google LLC, YouTube, or any of their subsidiaries or affiliates. **This is an independent, non-profit, and unofficial extension developed by a team of volunteers with the goal of providing a desktop experience.**
->
-> **Trademarks**
->
-> The names "Google" and "YouTube Music", as well as related names, marks, emblems, and images, are registered trademarks of their respective owners. Any use of these trademarks is for identification and reference purposes only and does not imply any association with the trademark holder. We have no intention of infringing upon these trademarks or causing harm to the trademark holders.
->
-> **Limitation of Liability**
->
-> This application (extension) is provided "AS IS", and you use it at your own risk. In no event shall the developers or contributors be liable for any claim, damages, or other liability, including any legal consequences, arising from, out of, or in connection with the software or the use or other dealings in the software. The responsibility for any and all outcomes of using this software rests entirely with the user.
+### Offline or pinned
 
-## Content
-
-- [Features](#features)
-- [Translation](#translation)
-- [Download](#download)
-  - [Windows](#windows)
-    - [How to install without a network connection? (in Windows)](#how-to-install-without-a-network-connection-in-windows)
-- [Themes](#themes)
-- [Dev](#dev)
-- [Build your own plugins](#build-your-own-plugins)
-  - [Creating a plugin](#creating-a-plugin)
-  - [Common use cases](#common-use-cases)
-- [Build](#build)
-- [Production Preview](#production-preview)
-- [Tests](#tests)
-- [License](#license)
-- [FAQ](#faq)
-
-## Translation
-
-You can help with translation on [Hosted Weblate](https://bit.ly/48n5YF7).
-
-<a href="https://bit.ly/48n5YF7">
-  <img src="https://bit.ly/4q83L6S" alt="translation status" />
-  <img src="https://bit.ly/4h3zBxo" alt="translation status 2" />
-</a>
-
-## Download
-
-This fork supports Windows only. macOS and Linux are not supported: no fork builds, packages, or casks exist for them.
-
-Windows builds ship from the [latest release](https://github.com/nathwn12/pear-slowed-reverb/releases/latest).
-
-### Windows
-
-You can use the [Scoop package manager](https://scoop.sh) to install the `pear-desktop` package from
-the [`extras` bucket](https://github.com/ScoopInstaller/Extras).
+To pin this version, keep the named installer asset. To build from source, use Node 24 and pnpm 11:
 
 ```bash
-scoop bucket add extras
-scoop install extras/pear-desktop
-```
-
-Alternately you can use [Winget](https://learn.microsoft.com/en-us/windows/package-manager/winget/), Windows 11s
-official CLI package manager to install the `pear-devs.pear-desktop` package.
-
-*Note: Microsoft Defender SmartScreen might block the installation since it is from an "unknown publisher". This is also
-true for the manual installation when trying to run the executable(.exe) after a manual download here on github (same
-file).*
-
-```bash
-winget install pear-devs.pear-desktop
-```
-
-#### How to install without a network connection? (in Windows)
-
-- Download the `*.nsis.7z` file for _your device architecture_ in [release page](https://github.com/nathwn12/pear-slowed-reverb/releases/latest).
-  - `x64` for 64-bit Windows
-  - `arm64` for ARM64 Windows
-- Download installer in release page. (`*-Setup.exe`)
-- Place them in the **same directory**.
-- Run the installer.
-
-## Themes
-
-You can load CSS files to change the look of the application (Options > Visual Tweaks > Themes).
-
-Some predefined themes are available in https://github.com/kerichdev/themes-for-ytmdesktop-player.
-
-## Dev
-
-```bash
-git clone https://github.com/pear-devs/pear-desktop
-cd pear-desktop
+git clone https://github.com/nathwn12/pear-slowed-reverb.git
+cd pear-slowed-reverb
 pnpm install --frozen-lockfile
-pnpm dev
+pnpm dist:win:x64
 ```
 
-Instead of installing pnpm on your system, you can also use [devcontainers](https://containers.dev/). You can use devcontainers either as a development environment in VS Code, or as a way to easily build the project without installing dependencies on your host system.
+## Use it
 
-Note that this has its own limitations; remember that this fork builds for Windows only.
+Open the app and sign in with your YouTube account. Playback, library and search work as in Pear Desktop.
 
-## Build your own plugins
+- Enable a player plugin under Options ▸ Plugins; each plugin carries its own settings there.
+- Load a CSS theme under Options ▸ Visual Tweaks ▸ Themes.
+- If the menu is hidden, press <kbd>Alt</kbd> (or the backtick key with the in-app-menu plugin) to reveal it.
+- Update checks point at this fork's releases, so a new version is offered from here.
 
-Using plugins, you can:
+## Configure it
 
-- manipulate the app - the `BrowserWindow` from electron is passed to the plugin handler
-- change the front by manipulating the HTML/CSS
+There is no central config file. Each plugin exposes its own toggles under Options ▸ Plugins, and themes are CSS files in the themes folder. The two settings changed most often:
 
-### Creating a plugin
+| Setting | Where | Default |
+| --- | --- | --- |
+| Hide Menu | Options ▸ Visual Tweaks | off — press <kbd>Alt</kbd> to reveal the menu when on |
+| Themes | Options ▸ Visual Tweaks ▸ Themes | the built-in theme; add CSS files to switch |
 
-Create a folder in `src/plugins/YOUR-PLUGIN-NAME`:
+Upstream's plugin documentation applies to the rest of the plugin set.
 
-- `index.ts`: the main file of the plugin
-```typescript
-import style from './style.css?inline'; // import style as inline
+## Requirements
 
-import { createPlugin } from '@/utils';
+- Windows 10 or 11, x64. The released installer is Windows x64 only.
+- A YouTube account for sign-in.
+- To build from source: Node 24, pnpm 11 and the Windows build tools used by upstream's `electron-builder` step.
 
-export default createPlugin({
-  name: 'Plugin Label',
-  restartNeeded: true, // if value is true, ytmusic show restart dialog
-  config: {
-    enabled: false,
-  }, // your custom config
-  stylesheets: [style], // your custom style,
-  menu: async ({ getConfig, setConfig }) => {
-    // All *Config methods are wrapped Promise<T>
-    const config = await getConfig();
-    return [
-      {
-        label: 'menu',
-        submenu: [1, 2, 3].map((value) => ({
-          label: `value ${value}`,
-          type: 'radio',
-          checked: config.value === value,
-          click() {
-            setConfig({ value });
-          },
-        })),
-      },
-    ];
-  },
-  backend: {
-    start({ window, ipc }) {
-      window.maximize();
-
-      // you can communicate with renderer plugin
-      ipc.handle('some-event', () => {
-        return 'hello';
-      });
-    },
-    // it fired when config changed
-    onConfigChange(newConfig) { /* ... */ },
-    // it fired when plugin disabled
-    stop(context) { /* ... */ },
-  },
-  renderer: {
-    async start(context) {
-      console.log(await context.ipc.invoke('some-event'));
-    },
-    // Only renderer available hook
-    onPlayerApiReady(api, context) {
-      // set plugin config easily
-      context.setConfig({ myConfig: api.getVolume() });
-    },
-    onConfigChange(newConfig) { /* ... */ },
-    stop(_context) { /* ... */ },
-  },
-  preload: {
-    async start({ getConfig }) {
-      const config = await getConfig();
-    },
-    onConfigChange(newConfig) {},
-    stop(_context) {},
-  },
-});
-```
-
-### Common use cases
-
-- injecting custom CSS: create a `style.css` file in the same folder then:
-
-```typescript
-// index.ts
-import style from './style.css?inline'; // import style as inline
-
-import { createPlugin } from '@/utils';
-
-export default createPlugin({
-  name: 'Plugin Label',
-  restartNeeded: true, // if value is true, pear-desktop will show a restart dialog
-  config: {
-    enabled: false,
-  }, // your custom config
-  stylesheets: [style], // your custom style
-  renderer() {} // define renderer hook
-});
-```
-
-- If you want to change the HTML:
-
-```typescript
-import { createPlugin } from '@/utils';
-
-export default createPlugin({
-  name: 'Plugin Label',
-  restartNeeded: true, // if value is true, ytmusic will show the restart dialog
-  config: {
-    enabled: false,
-  }, // your custom config
-  renderer() {
-    console.log('hello from renderer');
-  } // define renderer hook
-});
-```
-
-- communicating between the front and back: can be done using the ipcMain module from electron. See `index.ts` file and
-  example in `sponsorblock` plugin.
-
-## Build
-
-Windows is the only supported build target in this fork.
-
-1. Clone the repo
-2. Follow [this guide](https://pnpm.io/installation) to install `pnpm`
-3. Run `pnpm install --frozen-lockfile` to install dependencies
-4. Run `pnpm dist:win` to build the Windows installer
-
-`pnpm dist:win` produces the Windows installer; `pnpm dist` is an alias for the same Windows build. Signing and
-publication use `pnpm release:win`.
-
-Builds the app for Windows,
-using [electron-builder](https://github.com/electron-userland/electron-builder).
-
-### Building in devcontainer
-
-1. Clone the repo;
-2. Open the folder in VS Code;
-3. Reopen in container when prompted;
-4. Run `pnpm dist:win` to build the Windows installer;
-5. Collect the built files from the `pack` folder.
-
-Since devcontainer uses a mount for the workspace, the built files will be available on the host system as well.
-
-## Production Preview
+## Development
 
 ```bash
-pnpm start
-```
-
-## Tests
-
-```bash
+pnpm install --frozen-lockfile
+pnpm check
 pnpm test
+pnpm dist:win:x64
 ```
 
-Uses [Playwright](https://playwright.dev/) to test the app.
+`pnpm check` runs oxlint, the formatter check and the TypeScript check; `pnpm test` runs the Playwright suite. The build produces the Windows x64 installer under `dist\`.
 
 ## Status
 
-Experimental and still moving. It works today, but it is not a finished
-product: interfaces may change, features may be improved or removed, and a
-release can break the one before it. This is maintained by one person, not a
-team. If it breaks, open an issue with the command you ran and what you saw.
+**Unverified** — as-is, use at your own risk.
 
-## License
+## Links
 
-MIT © [pear-devs](https://github.com/pear-devs/pear-desktop)
+- [Issues](https://github.com/nathwn12/pear-slowed-reverb/issues)
+- [Releases](https://github.com/nathwn12/pear-slowed-reverb/releases)
+- [Upstream: pear-devs/pear-desktop](https://github.com/pear-devs/pear-desktop)
+- [MIT](LICENSE)
 
-## FAQ
-
-### Why apps menu isn't showing up?
-
-If `Hide Menu` option is on - you can show the menu with the <kbd>alt</kbd> key (or <kbd>\`</kbd> [backtick] if using
-the in-app-menu plugin)
+<p align="center"><sub>Built by nathwn12</sub></p>

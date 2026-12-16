@@ -1,3 +1,4 @@
+/* oxlint-disable typescript/no-unnecessary-type-assertion -- casts required by createPlugin config typing on this base: tsc rejects removal (literal widening to string/boolean/null) */
 import { t } from '@/i18n';
 import { createPlugin } from '@/utils';
 
@@ -71,7 +72,6 @@ export default createPlugin({
   config: {
     enabled: false,
     type: 'butterchurn',
-    // Config per visualizer
     butterchurn: {
       preset: 'martin [shadow harlequins shape code] - fata morgana',
       blendTimeInSeconds: 2.7,

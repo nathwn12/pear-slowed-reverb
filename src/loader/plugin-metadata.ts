@@ -1,10 +1,6 @@
 import { importPlugin, pluginMeta } from 'virtual:plugins';
 
-import {
-  resolvePluginEnabled,
-  type PluginConfig,
-  type PluginDef,
-} from '@/types/plugins';
+import { resolvePluginEnabled, type PluginConfig } from '@/types/plugins';
 
 /**
  * Resolves enabled state through the shared policy in `@/types/plugins`: a
@@ -25,7 +21,5 @@ export const getPluginStub = async (id: string) => {
 };
 
 export const getPluginDefinition = async (id: string) => {
-  return (await importPlugin(id))?.default as
-    | PluginDef<unknown, unknown, unknown>
-    | undefined;
+  return (await importPlugin(id))?.default;
 };

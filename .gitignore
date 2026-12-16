@@ -16,3 +16,6 @@ test-results/
 .vite-inspect
 
 .DS_Store
+test-results/
+playwright-report/
+.opencode/state/

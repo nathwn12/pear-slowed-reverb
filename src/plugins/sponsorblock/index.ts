@@ -38,7 +38,7 @@ export default createPlugin({
       'selfpromo',
       'music_offtopic',
     ],
-  } as SponsorBlockPluginConfig,
+  },
   async backend({ getConfig, ipc }) {
     const fetchSegments = async (
       apiURL: string,
@@ -113,7 +113,6 @@ export default createPlugin({
       if (!video) return;
 
       video.addEventListener('timeupdate', this.timeUpdateListener);
-      // Reset segments on song end
       video.addEventListener('emptied', this.resetSegments);
     },
     stop() {

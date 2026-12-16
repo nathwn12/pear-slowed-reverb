@@ -1,3 +1,4 @@
+/* oxlint-disable typescript/no-unnecessary-type-assertion -- casts required by createPlugin config typing on this base: tsc rejects removal (literal widening to string/boolean/null) */
 import Color, { type ColorInstance } from 'color';
 import { FastAverageColor } from 'fast-average-color';
 
