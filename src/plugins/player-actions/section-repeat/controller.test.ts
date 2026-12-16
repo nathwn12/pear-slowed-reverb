@@ -53,7 +53,7 @@ test.afterEach(() => {
 /** A fake <video> whose time is writable/readable and whose state is static. */
 function createFakeVideo(duration: number): HTMLVideoElement {
   const element = document.createElement('video');
-  const video = element as unknown as HTMLVideoElement;
+  const video = element;
   let time = 0;
   Object.defineProperty(video, 'currentTime', {
     configurable: true,
@@ -378,9 +378,7 @@ test('a payload-less change on a replaced video defers instead of seeking', asyn
   // new element onto song-a's saved start.
   const replacement = createFakeVideo(100);
   video.remove();
-  document.body.appendChild(
-    replacement as unknown as Parameters<typeof document.body.appendChild>[0],
-  );
+  document.body.appendChild(replacement);
   changeSongWithoutId();
 
   expect(controller.latestVideoId).toBeNull();

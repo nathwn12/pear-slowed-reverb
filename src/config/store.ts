@@ -315,3 +315,7 @@ export const store = new Store({
   clearInvalidConfig: false,
   migrations,
 });
+
+// conf's typed overloads reject the dynamic dot-path union used by get();
+// its string-key overload is the runtime contract for those reads.
+export const getByPath = (key: string): unknown => store.get(key);

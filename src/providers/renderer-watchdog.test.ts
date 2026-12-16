@@ -71,10 +71,10 @@ test.describe('renderer watchdog unresponsive handling', () => {
     const nativeSetInterval = globalThis.setInterval;
     let scheduled = 0;
 
-    globals.setInterval = ((...args: Parameters<typeof setInterval>) => {
+    globals.setInterval = (...args: Parameters<typeof setInterval>) => {
       scheduled += 1;
       return nativeSetInterval(...args);
-    }) as typeof setInterval;
+    };
 
     try {
       const watchdog = createRendererWatchdog({
