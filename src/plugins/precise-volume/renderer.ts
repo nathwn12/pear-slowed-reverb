@@ -127,7 +127,7 @@ export const onPlayerApiReady = async (
       if (!videoToggleEnabled) {
         // Video-toggle handles hud positioning on its own
         const videoMode = () =>
-          api.getPlayerResponse().videoDetails?.musicVideoType !==
+          api.getPlayerResponse()?.videoDetails?.musicVideoType !==
           'MUSIC_VIDEO_TYPE_ATV';
         const video = $('video');
         if (video) {
@@ -295,7 +295,7 @@ export const onPlayerApiReady = async (
   // Set new volume as tooltip for volume slider and icon + expanding slider (appears when window size is small)
   const tooltipTargets = [
     '#volume-slider',
-    'tp-yt-paper-icon-button.volume',
+    'yt-icon-button.volume',
     '#expand-volume-slider',
     '#expand-volume',
   ];
