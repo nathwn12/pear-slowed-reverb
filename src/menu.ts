@@ -478,27 +478,23 @@ export const mainMenuTemplate = async (
             } as Electron.MenuItemConstructorOptions,
           ].concat(
             availableLanguages
-              .map(
-                (lang): Electron.MenuItemConstructorOptions => ({
-                  label: `${languageMeta[lang].name ?? 'Unknown'} (${languageMeta[lang].localName ?? 'Unknown'})`,
-                  type: 'checkbox',
-                  checked: (config.get('options.language') ?? 'en') === lang,
-                  async click() {
-                    config.setMenuOption('options.language', lang);
-                    // Menu labels are translated: rebuild only after the new
-                    // language (and its parent-locale fallbacks) is loaded.
-                    await applyLanguage(lang, () => refreshMenu(win));
-                    dialog.showMessageBox(win, {
-                      title: t(
-                        'main.menu.options.submenu.language.dialog.title',
-                      ),
-                      message: t(
-                        'main.menu.options.submenu.language.dialog.message',
-                      ),
-                    });
-                  },
-                }),
-              )
+              .map((lang): Electron.MenuItemConstructorOptions => ({
+                label: `${languageMeta[lang].name ?? 'Unknown'} (${languageMeta[lang].localName ?? 'Unknown'})`,
+                type: 'checkbox',
+                checked: (config.get('options.language') ?? 'en') === lang,
+                async click() {
+                  config.setMenuOption('options.language', lang);
+                  // Menu labels are translated: rebuild only after the new
+                  // language (and its parent-locale fallbacks) is loaded.
+                  await applyLanguage(lang, () => refreshMenu(win));
+                  dialog.showMessageBox(win, {
+                    title: t('main.menu.options.submenu.language.dialog.title'),
+                    message: t(
+                      'main.menu.options.submenu.language.dialog.message',
+                    ),
+                  });
+                },
+              }))
               .sort((a, b) => a.label!.localeCompare(b.label!)),
           ),
         },

@@ -262,7 +262,7 @@ export function createSectionRepeatController(): SectionRepeatController {
       if (this.latestVideoId !== null) return this.latestVideoId;
       if (!this.api) return null;
       try {
-        const videoId = this.api?.getPlayerResponse().videoDetails.videoId;
+        const videoId = this.api?.getPlayerResponse()?.videoDetails?.videoId;
         if (typeof videoId === 'string' && videoId !== '') return videoId;
       } catch {}
       const videoId = getSongInfo().videoId;
